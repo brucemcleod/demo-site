@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => a.data.title.localeCompare(b.data.title)
+);
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Notes and updates from Fernbrook Studio." />
+    <title>Blog &middot; Fernbrook Studio</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #222; line-height: 1.6; }
+      header { padding: 1.5rem 2rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+      nav a { margin-left: 1.5rem; text-decoration: none; color: #222; font-weight: 500; }
+      section { max-width: 800px; margin: 0 auto; padding: 2rem; }
+      h1 { font-size: 2.25rem; }
+      .post-list { list-style: none; padding: 0; margin-top: 2rem; }
+      .post-item { padding: 1.5rem 0; border-bottom: 1px solid #eee; }
+      .post-item a { text-decoration: none; color: #222; font-size: 1.3rem; font-weight: 600; }
+      .post-item a:hover { text-decoration: underline; }
+      .post-item p { color: #4a4a4a; margin-top: 0.4rem; }
+      footer { text-align: center; padding: 2rem; color: #595959; border-top: 1px solid #eee; margin-top: 2rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Fernbrook Studio</strong>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </header>
+
+    <section>
+      <h1>Blog</h1>
+      <p>Notes and updates, written in Obsidian and published straight from here.</p>
+
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-item">
+            <a href={`/posts/${post.id}`}>{post.data.title}</a>
+            {post.data.description && <p>{post.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <footer>
+      <p>Fernbrook Studio &middot; A fictional studio used for testing purposes.</p>
+    </footer>
+  </body>
+</html>
