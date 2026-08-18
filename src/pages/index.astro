@@ -1,17 +1,76 @@
 ---
-
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero.jpg';
 ---
-
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fernbrook Studio</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #222; line-height: 1.6; }
+      header { padding: 1.5rem 2rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+      nav a { margin-left: 1.5rem; text-decoration: none; color: #222; font-weight: 500; }
+      .hero { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; text-align: center; }
+      .hero img { width: 100%; height: auto; border-radius: 12px; margin-top: 2rem; }
+      section { max-width: 800px; margin: 0 auto; padding: 2rem; }
+      h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+      .tagline { color: #666; font-size: 1.2rem; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+      .card { border: 1px solid #eee; border-radius: 8px; padding: 1.5rem; }
+      footer { text-align: center; padding: 2rem; color: #888; border-top: 1px solid #eee; margin-top: 2rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Fernbrook Studio</strong>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>Design that grows with your business</h1>
+      <p class="tagline">Fernbrook Studio helps small businesses build brands that last, from identity to interiors.</p>
+      <Image src={heroImage} alt="A bright, plant-filled design studio workspace" width={1200} height={675} />
+    </div>
+
+    <section>
+      <h2>What we do</h2>
+      <p>
+        Since 2016, Fernbrook Studio has partnered with independent shops, cafés, and small
+        manufacturers to create brands that feel considered rather than generic. We believe good
+        design should be functional first and beautiful second — never the other way around.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Brand Identity</h3>
+          <p>Logos, colour systems, and guidelines that hold up across every touchpoint.</p>
+        </div>
+        <div class="card">
+          <h3>Interiors</h3>
+          <p>Retail and studio spaces designed to reflect the brand people already know.</p>
+        </div>
+        <div class="card">
+          <h3>Print &amp; Packaging</h3>
+          <p>Packaging and print materials that feel like part of the same story.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why it matters</h2>
+      <p>
+        A strong brand isn't just a logo — it's the accumulated impression left by every decision,
+        from the font on a receipt to the way a shopfront catches the light. We work closely with
+        each client to make sure those small decisions add up to something coherent, rather than
+        something assembled in a hurry.
+      </p>
+    </section>
+
+    <footer>
+      <p>Fernbrook Studio &middot; A fictional studio used for testing purposes.</p>
+    </footer>
+  </body>
 </html>

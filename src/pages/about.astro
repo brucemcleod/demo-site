@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import teamImage from '../assets/team.jpg';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About &middot; Fernbrook Studio</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; color: #222; line-height: 1.6; }
+      header { padding: 1.5rem 2rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+      nav a { margin-left: 1.5rem; text-decoration: none; color: #222; font-weight: 500; }
+      section { max-width: 800px; margin: 0 auto; padding: 2rem; }
+      h1 { font-size: 2.25rem; }
+      img { width: 100%; height: auto; border-radius: 12px; margin: 1.5rem 0; }
+      .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+      .value { padding: 1.25rem; background: #f7f7f5; border-radius: 8px; }
+      footer { text-align: center; padding: 2rem; color: #888; border-top: 1px solid #eee; margin-top: 2rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Fernbrook Studio</strong>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+
+    <section>
+      <h1>About Fernbrook Studio</h1>
+      <p>
+        Fernbrook Studio started in 2016 as a two-person operation working out of a converted
+        garage, taking on small identity projects for local shops. A decade on, the workshop has
+        grown, but the approach hasn't changed much: we still take on a small number of projects
+        at a time, and we still believe the best work comes from genuinely understanding a
+        business before opening a design file.
+      </p>
+
+      <Image src={teamImage} alt="A small design team reviewing print samples at a table" width={1200} height={675} />
+
+      <h2>How we work</h2>
+      <p>
+        Every project starts with a conversation, not a questionnaire. We want to know what
+        keeps a business owner up at night, not just their brand colours. From there, we build
+        out a small, focused set of design directions rather than dozens of options — we'd
+        rather spend that time refining one strong idea than spreading effort thin across many
+        weak ones.
+      </p>
+
+      <h2>What we value</h2>
+      <div class="values">
+        <div class="value">
+          <h3>Longevity</h3>
+          <p>Design that still looks right in ten years, not just ten weeks.</p>
+        </div>
+        <div class="value">
+          <h3>Restraint</h3>
+          <p>The best design decision is often the one you don't notice.</p>
+        </div>
+        <div class="value">
+          <h3>Craft</h3>
+          <p>Small details, done properly, compound into something that feels considered.</p>
+        </div>
+        <div class="value">
+          <h3>Honesty</h3>
+          <p>We'd rather tell a client an idea isn't working than let it slide through.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Fernbrook Studio &middot; A fictional studio used for testing purposes.</p>
+    </footer>
+  </body>
+</html>
